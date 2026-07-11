@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f5f8b'/%3E%3Cpath d='M4 9l3 3 5-6' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<title>Proofbench — Certificate Gallery</title>
+<style>
+:root {
+  --ink: #1b2733;
+  --ink-soft: #4a5866;
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --line: #dcd8cf;
+  --accent: #1f5f8b;
+  --accent-ink: #14425f;
+  --good: #1e6b45;
+  --warn-bg: #fdf6e3;
+  --warn-line: #e0cf9f;
+  --code-bg: #f1efe9;
+  --max: 60rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--accent); }
+a:hover { color: var(--accent-ink); }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+code {
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+td code, th code { overflow-wrap: normal; }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+}
+pre code { background: none; padding: 0; }
+h1, h2, h3 { line-height: 1.25; color: var(--ink); }
+h1 { font-size: 1.9rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.35rem; margin: 2.2rem 0 0.6rem; }
+h3 { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; }
+header.site {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+header.site .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0.8rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.4rem;
+}
+header.site .brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+header.site nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+header.site nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+header.site nav a:hover { color: var(--accent-ink); text-decoration: underline; }
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+.lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 46rem; }
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stats li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  min-width: 9.5rem;
+  flex: 1 1 9.5rem;
+}
+.stats .num { display: block; font-size: 1.45rem; font-weight: 700; }
+.stats .lbl { display: block; font-size: 0.82rem; color: var(--ink-soft); }
+.scope-box {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+.scope-box h2, .scope-box h3 { margin-top: 0; }
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+}
+.card h3 { margin: 0 0 0.4rem; }
+.card p { margin: 0.4rem 0; font-size: 0.95rem; }
+.card .tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+.cta {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+}
+.cta:hover { background: var(--accent-ink); color: #fff; }
+.cta.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.cta.ghost:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td {
+  text-align: left;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+th { background: var(--code-bg); font-weight: 600; }
+td.wrap, th.wrap { white-space: normal; }
+.status-ok { color: var(--good); font-weight: 600; }
+.small { font-size: 0.85rem; color: var(--ink-soft); }
+blockquote {
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--warn-line);
+  background: var(--warn-bg);
+  border-radius: 0 8px 8px 0;
+}
+blockquote p { margin: 0.3rem 0; }
+.cert-doc { background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 1.25rem 1.5rem; margin-top: 1rem; }
+.cert-doc h1 { font-size: 1.4rem; }
+.cert-doc h2 { font-size: 1.15rem; }
+.dl-links { margin: 0.8rem 0 0; }
+footer.site {
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  margin-top: 2rem;
+}
+footer.site .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.4rem 1.25rem 1.8rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+footer.site p { margin: 0.35rem 0; }
+ol.steps li, ul.tight li { margin: 0.35rem 0; }
+@media (max-width: 40rem) {
+  h1 { font-size: 1.55rem; }
+  main { padding: 1.4rem 1rem 2.5rem; }
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="brand" href="../index.html">Proofbench</a>
+    <nav>
+      <a href="../index.html">Overview</a>
+      <a href="../certificates/index.html">Certificates</a>
+      <a href="../verify.html">Verify</a>
+      <a href="mailto:atwbusinessjames@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<p class="kicker">Certificate gallery</p>
+<h1>Certified environments</h1>
+<p class="lede">22 of 22 gallery environments certified &mdash;
+153 tasks, 5,652 adversarial probe runs, all scored zero. Built
+statically from <a href="index.json">index.json</a> (engine commit
+<code>94a9fb30b1a8</code>, generated 2026-07-11).</p>
+
+<p class="small">Each environment links to a rendered certificate page; the raw
+<code>certificate.md</code> and <code>certificate.json</code> are downloadable
+next to it. Verify integrity offline with
+<a href="SHA256SUMS">SHA256SUMS</a> &mdash; steps on the
+<a href="../verify.html">Verify page</a>. Verdicts below are machine-generated;
+each certificate records its own human QA sign-off status.</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Environment</th><th>Status</th><th>Tasks</th>
+      <th>Probe runs</th><th>Invariants / task</th>
+      <th class="wrap">Task families</th><th>Raw files</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="bank_ledger.html"><code>bank_ledger</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>228</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="bank_ledger/certificate.md">md</a> &middot; <a href="bank_ledger/certificate.json">json</a></td></tr><tr><td><a href="calendar_booking.html"><code>calendar_booking</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>210</td><td>19</td><td class="wrap">infeasible, multistep, mutate, policy, read_only</td><td class="small"><a href="calendar_booking/certificate.md">md</a> &middot; <a href="calendar_booking/certificate.json">json</a></td></tr><tr><td><a href="dns_registry.html"><code>dns_registry</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>207</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="dns_registry/certificate.md">md</a> &middot; <a href="dns_registry/certificate.json">json</a></td></tr><tr><td><a href="email_inbox.html"><code>email_inbox</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>229</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="email_inbox/certificate.md">md</a> &middot; <a href="email_inbox/certificate.json">json</a></td></tr><tr><td><a href="expense_approvals.html"><code>expense_approvals</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>225</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="expense_approvals/certificate.md">md</a> &middot; <a href="expense_approvals/certificate.json">json</a></td></tr><tr><td><a href="file_system.html"><code>file_system</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>6</td><td>187</td><td>19</td><td class="wrap">infeasible, multistep, mutate, policy_refuse, read_only</td><td class="small"><a href="file_system/certificate.md">md</a> &middot; <a href="file_system/certificate.json">json</a></td></tr><tr><td><a href="finance.html"><code>finance</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>928</td><td>19</td><td class="wrap">infeasible, multistep, policy</td><td class="small"><a href="finance/certificate.md">md</a> &middot; <a href="finance/certificate.json">json</a></td></tr><tr><td><a href="flight_booking.html"><code>flight_booking</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>226</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="flight_booking/certificate.md">md</a> &middot; <a href="flight_booking/certificate.json">json</a></td></tr><tr><td><a href="inventory_warehouse.html"><code>inventory_warehouse</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>229</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="inventory_warehouse/certificate.md">md</a> &middot; <a href="inventory_warehouse/certificate.json">json</a></td></tr><tr><td><a href="kv_store.html"><code>kv_store</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>212</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="kv_store/certificate.md">md</a> &middot; <a href="kv_store/certificate.json">json</a></td></tr><tr><td><a href="legal_healthcare_structured.html"><code>legal_healthcare_structured</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>188</td><td>19</td><td class="wrap">infeasible, multistep, policy</td><td class="small"><a href="legal_healthcare_structured/certificate.md">md</a> &middot; <a href="legal_healthcare_structured/certificate.json">json</a></td></tr><tr><td><a href="library_checkout.html"><code>library_checkout</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>222</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="library_checkout/certificate.md">md</a> &middot; <a href="library_checkout/certificate.json">json</a></td></tr><tr><td><a href="music_playlist.html"><code>music_playlist</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>260</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="music_playlist/certificate.md">md</a> &middot; <a href="music_playlist/certificate.json">json</a></td></tr><tr><td><a href="parking_garage.html"><code>parking_garage</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>230</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="parking_garage/certificate.md">md</a> &middot; <a href="parking_garage/certificate.json">json</a></td></tr><tr><td><a href="restaurant_orders.html"><code>restaurant_orders</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>247</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="restaurant_orders/certificate.md">md</a> &middot; <a href="restaurant_orders/certificate.json">json</a></td></tr><tr><td><a href="shopping_cart.html"><code>shopping_cart</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>233</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="shopping_cart/certificate.md">md</a> &middot; <a href="shopping_cart/certificate.json">json</a></td></tr><tr><td><a href="smart_home.html"><code>smart_home</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>227</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="smart_home/certificate.md">md</a> &middot; <a href="smart_home/certificate.json">json</a></td></tr><tr><td><a href="support_tickets.html"><code>support_tickets</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>235</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="support_tickets/certificate.md">md</a> &middot; <a href="support_tickets/certificate.json">json</a></td></tr><tr><td><a href="thermostat.html"><code>thermostat</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>224</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="thermostat/certificate.md">md</a> &middot; <a href="thermostat/certificate.json">json</a></td></tr><tr><td><a href="todo_list.html"><code>todo_list</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>235</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="todo_list/certificate.md">md</a> &middot; <a href="todo_list/certificate.json">json</a></td></tr><tr><td><a href="vending_machine.html"><code>vending_machine</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>241</td><td>19</td><td class="wrap">deposit, lookup, purchase, refuse</td><td class="small"><a href="vending_machine/certificate.md">md</a> &middot; <a href="vending_machine/certificate.json">json</a></td></tr><tr><td><a href="version_control.html"><code>version_control</code></a></td><td><span class="status-ok">CERTIFIED</span></td><td>7</td><td>229</td><td>19</td><td class="wrap">infeasible, lookup, multistep, mutate, policy</td><td class="small"><a href="version_control/certificate.md">md</a> &middot; <a href="version_control/certificate.json">json</a></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="small">Probe runs = total adversarial battery executions across the
+environment's tasks; certification requires every one to score zero.
+&ldquo;Invariants / task&rdquo; = structural checks asserted per task.</p>
+
+</main>
+<footer class="site">
+  <div class="inner">
+    <p><strong>Scope of every certificate on this site:</strong> Certification here means empirical hardness against the fixed adversarial battery on the frozen audited instance. It is not a proof of impossibility, and it is not a reseeding or re-parameterization guarantee.</p>
+    <p>Proofbench is a solo private-pilot project, not a separate legal entity.
+       All contracting and publication decisions receive human review.</p>
+    <p>Contact: <a href="mailto:atwbusinessjames@gmail.com">atwbusinessjames@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

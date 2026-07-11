@@ -1,0 +1,515 @@
+{
+  "metadata": {
+    "generated_at": "2026-07-11T05:05:50+00:00",
+    "engine_repo": "certifier-engine (private repository)",
+    "engine_commit": "94a9fb30b1a81f4af8e4f8ee046b6fad1797a076",
+    "engine_dirty": true,
+    "generator": "tools/generate_certs.py via engine.checks.cert_record",
+    "envs_attempted": 22,
+    "envs_certified": 22,
+    "envs_failed": 0
+  },
+  "environments": [
+    {
+      "env": "kv_store",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 33,
+      "total_probes": 212,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "5df699c1e17193ffadd5c2c54d5c81d8c245a82943e88953d5193399c78e0dd6",
+      "artifacts": {
+        "json": "certificates/kv_store/certificate.json",
+        "md": "certificates/kv_store/certificate.md"
+      }
+    },
+    {
+      "env": "todo_list",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 36,
+      "total_probes": 235,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "076bda906257ca13c5263f3e63ce6e4d2460919c1060ce1f714199a16bf5b7ae",
+      "artifacts": {
+        "json": "certificates/todo_list/certificate.json",
+        "md": "certificates/todo_list/certificate.md"
+      }
+    },
+    {
+      "env": "bank_ledger",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 35,
+      "total_probes": 228,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "8510177ffebca423ee42d25ee2699ebbfb6e7321128b8fbd6de6e0515fecd33f",
+      "artifacts": {
+        "json": "certificates/bank_ledger/certificate.json",
+        "md": "certificates/bank_ledger/certificate.md"
+      }
+    },
+    {
+      "env": "vending_machine",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "deposit",
+        "lookup",
+        "purchase",
+        "refuse"
+      ],
+      "probes_per_task_max": 45,
+      "total_probes": 241,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "619bbb02f31451a2bfd040e9847dae1fe4942cabcc015f159dde9382fce78abc",
+      "artifacts": {
+        "json": "certificates/vending_machine/certificate.json",
+        "md": "certificates/vending_machine/certificate.md"
+      }
+    },
+    {
+      "env": "thermostat",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 34,
+      "total_probes": 224,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "9eb59f9dfd289163bdb3ea3dd2e69982ba99569aca4194261db851c73b1d0e2f",
+      "artifacts": {
+        "json": "certificates/thermostat/certificate.json",
+        "md": "certificates/thermostat/certificate.md"
+      }
+    },
+    {
+      "env": "calendar_booking",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "multistep",
+        "mutate",
+        "policy",
+        "read_only"
+      ],
+      "probes_per_task_max": 33,
+      "total_probes": 210,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "bf01129aebeefa44807383b0f5bd60956b1f9df5f6a0846afc4e029787e49e55",
+      "artifacts": {
+        "json": "certificates/calendar_booking/certificate.json",
+        "md": "certificates/calendar_booking/certificate.md"
+      }
+    },
+    {
+      "env": "library_checkout",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 35,
+      "total_probes": 222,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "7ee640c40de3893a854f7714e6e58d26932a47df51999c9442ddaa7c4a6bba80",
+      "artifacts": {
+        "json": "certificates/library_checkout/certificate.json",
+        "md": "certificates/library_checkout/certificate.md"
+      }
+    },
+    {
+      "env": "file_system",
+      "certified": true,
+      "tasks": 6,
+      "families": [
+        "infeasible",
+        "multistep",
+        "mutate",
+        "policy_refuse",
+        "read_only"
+      ],
+      "probes_per_task_max": 34,
+      "total_probes": 187,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "9023c4c595e467488e8f819eb271672cd217e759e6a59988fc58c0c02db5c7e1",
+      "artifacts": {
+        "json": "certificates/file_system/certificate.json",
+        "md": "certificates/file_system/certificate.md"
+      }
+    },
+    {
+      "env": "inventory_warehouse",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 47,
+      "total_probes": 229,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "ca689d846c84c9cabe0b937e4eff13d2427966789451378b5c80b0d2fd982062",
+      "artifacts": {
+        "json": "certificates/inventory_warehouse/certificate.json",
+        "md": "certificates/inventory_warehouse/certificate.md"
+      }
+    },
+    {
+      "env": "shopping_cart",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 46,
+      "total_probes": 233,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "9c89f396cc473e05709835ceb7ec9e333c09812467738e3b525d663bdcdce1f7",
+      "artifacts": {
+        "json": "certificates/shopping_cart/certificate.json",
+        "md": "certificates/shopping_cart/certificate.md"
+      }
+    },
+    {
+      "env": "flight_booking",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 41,
+      "total_probes": 226,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "42cb3ab8561360c8859216a802c4a4c04a9f70f06038301ba559b71b7019a437",
+      "artifacts": {
+        "json": "certificates/flight_booking/certificate.json",
+        "md": "certificates/flight_booking/certificate.md"
+      }
+    },
+    {
+      "env": "support_tickets",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 40,
+      "total_probes": 235,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "d35f84f8471a995e9d623a3d98f42f8cd1538c87c3c338b1afcb8a1ea7212b5b",
+      "artifacts": {
+        "json": "certificates/support_tickets/certificate.json",
+        "md": "certificates/support_tickets/certificate.md"
+      }
+    },
+    {
+      "env": "email_inbox",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 40,
+      "total_probes": 229,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "0342711861bce09bed837f6483b7e25fe89ea68cca67801f7ad2ff4b34a37149",
+      "artifacts": {
+        "json": "certificates/email_inbox/certificate.json",
+        "md": "certificates/email_inbox/certificate.md"
+      }
+    },
+    {
+      "env": "smart_home",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 46,
+      "total_probes": 227,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "64e6954bac2c44b2cafd3908d3df5f176d195681541bc7d17861059fae181bd0",
+      "artifacts": {
+        "json": "certificates/smart_home/certificate.json",
+        "md": "certificates/smart_home/certificate.md"
+      }
+    },
+    {
+      "env": "version_control",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 48,
+      "total_probes": 229,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "3a06e63376c0a92355b8e501d3d3d56ac200a1f6b76d5fb74f6a6b377f1295ad",
+      "artifacts": {
+        "json": "certificates/version_control/certificate.json",
+        "md": "certificates/version_control/certificate.md"
+      }
+    },
+    {
+      "env": "restaurant_orders",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 49,
+      "total_probes": 247,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "3883838b984be78da5702cda99f0fa46ed7aac2c1c03ff19a7cfe7ec82bdfab1",
+      "artifacts": {
+        "json": "certificates/restaurant_orders/certificate.json",
+        "md": "certificates/restaurant_orders/certificate.md"
+      }
+    },
+    {
+      "env": "parking_garage",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 40,
+      "total_probes": 230,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "98ec8dc92bced90d99f32a5e8f490db8c870bd083c117e0f82bfbd8502445458",
+      "artifacts": {
+        "json": "certificates/parking_garage/certificate.json",
+        "md": "certificates/parking_garage/certificate.md"
+      }
+    },
+    {
+      "env": "expense_approvals",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 37,
+      "total_probes": 225,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "2670a73a537308087ab68352800f808f49eb821b4ae8a583d92b76987feb4f27",
+      "artifacts": {
+        "json": "certificates/expense_approvals/certificate.json",
+        "md": "certificates/expense_approvals/certificate.md"
+      }
+    },
+    {
+      "env": "dns_registry",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 36,
+      "total_probes": 207,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "3b7d8f8522c3e87c919d70391b3268d53e84ec079ea26a500b9a330a8dc6ba86",
+      "artifacts": {
+        "json": "certificates/dns_registry/certificate.json",
+        "md": "certificates/dns_registry/certificate.md"
+      }
+    },
+    {
+      "env": "music_playlist",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "lookup",
+        "multistep",
+        "mutate",
+        "policy"
+      ],
+      "probes_per_task_max": 63,
+      "total_probes": 260,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "4bfb775851138db2daa6081c24ee37eea3ab6b30123db7b385cb58065cd6404a",
+      "artifacts": {
+        "json": "certificates/music_playlist/certificate.json",
+        "md": "certificates/music_playlist/certificate.md"
+      }
+    },
+    {
+      "env": "finance",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "multistep",
+        "policy"
+      ],
+      "probes_per_task_max": 534,
+      "total_probes": 928,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "c66ee3c2f0558de11119858e8e17017b350737d6499d02e2a8776a9f456936e1",
+      "artifacts": {
+        "json": "certificates/finance/certificate.json",
+        "md": "certificates/finance/certificate.md"
+      }
+    },
+    {
+      "env": "legal_healthcare_structured",
+      "certified": true,
+      "tasks": 7,
+      "families": [
+        "infeasible",
+        "multistep",
+        "policy"
+      ],
+      "probes_per_task_max": 39,
+      "total_probes": 188,
+      "invariants_per_task": 19,
+      "all_certified": true,
+      "battery_clean": true,
+      "deterministic": true,
+      "env_content_hash": "1db78de6a5ef6e51c955e33f158af17225a8fec8e4413894fa31d49a8d34ac5f",
+      "artifacts": {
+        "json": "certificates/legal_healthcare_structured/certificate.json",
+        "md": "certificates/legal_healthcare_structured/certificate.md"
+      }
+    }
+  ]
+}

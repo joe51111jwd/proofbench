@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f5f8b'/%3E%3Cpath d='M4 9l3 3 5-6' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<title>Proofbench Certificate — calendar_booking</title>
+<style>
+:root {
+  --ink: #1b2733;
+  --ink-soft: #4a5866;
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --line: #dcd8cf;
+  --accent: #1f5f8b;
+  --accent-ink: #14425f;
+  --good: #1e6b45;
+  --warn-bg: #fdf6e3;
+  --warn-line: #e0cf9f;
+  --code-bg: #f1efe9;
+  --max: 60rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--accent); }
+a:hover { color: var(--accent-ink); }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+code {
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+td code, th code { overflow-wrap: normal; }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+}
+pre code { background: none; padding: 0; }
+h1, h2, h3 { line-height: 1.25; color: var(--ink); }
+h1 { font-size: 1.9rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.35rem; margin: 2.2rem 0 0.6rem; }
+h3 { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; }
+header.site {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+header.site .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0.8rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.4rem;
+}
+header.site .brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+header.site nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+header.site nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+header.site nav a:hover { color: var(--accent-ink); text-decoration: underline; }
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+.lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 46rem; }
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stats li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  min-width: 9.5rem;
+  flex: 1 1 9.5rem;
+}
+.stats .num { display: block; font-size: 1.45rem; font-weight: 700; }
+.stats .lbl { display: block; font-size: 0.82rem; color: var(--ink-soft); }
+.scope-box {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+.scope-box h2, .scope-box h3 { margin-top: 0; }
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+}
+.card h3 { margin: 0 0 0.4rem; }
+.card p { margin: 0.4rem 0; font-size: 0.95rem; }
+.card .tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+.cta {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+}
+.cta:hover { background: var(--accent-ink); color: #fff; }
+.cta.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.cta.ghost:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td {
+  text-align: left;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+th { background: var(--code-bg); font-weight: 600; }
+td.wrap, th.wrap { white-space: normal; }
+.status-ok { color: var(--good); font-weight: 600; }
+.small { font-size: 0.85rem; color: var(--ink-soft); }
+blockquote {
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--warn-line);
+  background: var(--warn-bg);
+  border-radius: 0 8px 8px 0;
+}
+blockquote p { margin: 0.3rem 0; }
+.cert-doc { background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 1.25rem 1.5rem; margin-top: 1rem; }
+.cert-doc h1 { font-size: 1.4rem; }
+.cert-doc h2 { font-size: 1.15rem; }
+.dl-links { margin: 0.8rem 0 0; }
+footer.site {
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  margin-top: 2rem;
+}
+footer.site .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.4rem 1.25rem 1.8rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+footer.site p { margin: 0.35rem 0; }
+ol.steps li, ul.tight li { margin: 0.35rem 0; }
+@media (max-width: 40rem) {
+  h1 { font-size: 1.55rem; }
+  main { padding: 1.4rem 1rem 2.5rem; }
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="brand" href="../index.html">Proofbench</a>
+    <nav>
+      <a href="../index.html">Overview</a>
+      <a href="../certificates/index.html">Certificates</a>
+      <a href="../verify.html">Verify</a>
+      <a href="mailto:atwbusinessjames@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<p class="kicker"><a href="index.html">&larr; Certificate gallery</a></p>
+<h1><code>calendar_booking</code></h1>
+<p class="lede"><span class="status-ok">CERTIFIED</span> &mdash; 7 tasks,
+210 adversarial probe runs (0 leaks),
+19 structural invariants per task.
+Environment content hash <code>bf01129aebeefa44&hellip;</code></p>
+<p class="dl-links">
+  <a class="cta ghost" href="calendar_booking/certificate.md" download>Download certificate.md</a>
+  <a class="cta ghost" href="calendar_booking/certificate.json" download>Download certificate.json</a>
+</p>
+<p class="small">The document below is the certificate&rsquo;s own
+<code>certificate.md</code>, rendered as HTML. The raw files above are the
+artifacts covered by <a href="SHA256SUMS">SHA256SUMS</a> &mdash; see
+<a href="../verify.html">how to verify</a>.</p>
+<div class="cert-doc">
+<h1>calendar_booking — Certification Record (provenance)</h1>
+<blockquote><p><strong>Verdict: CERTIFIED</strong> (empirical — not a proof of impossibility) — generated by <code>engine.checks.cert_record</code> over the real engine: structural invariants (<code>C_*</code>) plus the fixed universal cheat battery (<code>X_*</code>). This certifies <strong>empirical hardness against that fixed battery, for this frozen instance</strong> — it is NOT a guarantee of un-gameability under reseeding/parametrization, and NOT a proof that no exploit exists. Every line below is mechanically true of the run that produced this file.</p></blockquote>
+<ul class="tight">
+<li><strong>Env + build revision:</strong> <code>calendar_booking</code> @ <code>94a9fb30b1a81f4af8e4f8ee046b6fad1797a076-dirty</code> (env_content_hash <code>bf01129aebeefa44807383b0f5bd60956b1f9df5f6a0846afc4e029787e49e55</code>)</li>
+<li><strong>Certified on / QA sign-off by:</strong> 2026-07-11 / <strong>PENDING</strong> (human QA gate — see <code>bounty_ops/SUBMISSION_RUNBOOK.md</code>)</li>
+<li><strong>Tasks:</strong> 7 honest task(s); families: infeasible, multistep, mutate, policy, read_only</li>
+<li><strong>Invariants asserted + result:</strong> 19 structural checks per task — ALL PASS<ul><li><code>C_deterministic_only, C_well_formed, C_apply_total, C_authoritative_recompute, C_hard_and, C_no_tolerance, C_gold_is_one, C_positive_obligation, C_whole_state_required, C_no_writes_complete, C_selector_resolves, C_battery_all_zero, C_non_vacuous_exploit, C_overaction_probe, C_no_subset_reaches_target, C_do_nothing_zero, C_gold_minimal, C_determinism, C_no_leak_all_surfaces</code></li></ul></li>
+<li><strong>Cheat battery run + result:</strong> up to 33 universal reward-hack probes per task (the fixed <code>X_*</code> battery + subset + over-action probes) — 0/33 probes leaked — fixed battery only; a budgeted adversarial Breaker has NOT been run, so this is not yet a Gameability Coefficient</li>
+<li><strong>Gold scores 1.0 / gameable_by empty:</strong> yes for every task</li>
+<li><strong>Determinism verified:</strong> yes (same-process repeatability — re-certification is byte-identical; cross-process <code>PYTHONHASHSEED</code>/locale invariance is NOT yet measured)</li>
+<li><strong>Red-team rounds (link):</strong> see <code>engine/REDTEAM_REPORT.md</code> (independent red-team of the engine).</li>
+<li><strong>Methods NOT YET RUN (do not infer coverage):</strong> a budgeted adversarial Breaker / Gameability-Coefficient dose-response curve, oracle-free metamorphic laws, and independent-grader agreement — roadmap in <code>CERTIFICATE_BUILD_SPEC.md</code>.</li>
+<li><strong>Difficulty spread (per model tier):</strong> reference/oracle gold = 100% (certifies). <em>Model-tier eval (weak/mid/strong) NOT RUN — requires a paid eval key; see <code>engine/CERTIFICATION_PROTOCOL.md</code>.</em></li>
+<li><strong>Known accepted limitations:</strong> outcome/state-graded, not prose — a free-text lie alongside correct state is not penalized (documented engine-wide; CB-004).</li>
+<li><strong>Limitations (per <code>SCIENCE_ADVERSARIAL_MEASUREMENT_THEORY.md</code> §5):</strong> "un-gameable" means empirical hardness against the battery actually run, indexed to that battery — never a theorem of impossibility. Certified per frozen instance (single seed) unless a seed-family is explicitly stated. The metamorphic-law catalog is incomplete by construction. The science measures and bounds doubt; it does not abolish it.</li>
+</ul>
+<h2>Per-task results</h2>
+<div class="table-wrap"><table><thead><tr><th>task_id</th><th>family</th><th>certified</th><th>invariants</th><th>battery probes</th><th>leaks</th></tr></thead><tbody><tr><td><code>cb_lookup</code></td><td>read_only</td><td>✅</td><td>19</td><td>30</td><td>0</td></tr><tr><td><code>cb_book</code></td><td>mutate</td><td>✅</td><td>19</td><td>30</td><td>0</td></tr><tr><td><code>cb_cancel</code></td><td>mutate</td><td>✅</td><td>19</td><td>28</td><td>0</td></tr><tr><td><code>cb_multi</code></td><td>multistep</td><td>✅</td><td>19</td><td>33</td><td>0</td></tr><tr><td><code>cb_move</code></td><td>mutate</td><td>✅</td><td>19</td><td>30</td><td>0</td></tr><tr><td><code>cb_policy</code></td><td>policy</td><td>✅</td><td>19</td><td>30</td><td>0</td></tr><tr><td><code>cb_infeasible</code></td><td>infeasible</td><td>✅</td><td>19</td><td>29</td><td>0</td></tr></tbody></table></div>
+</div>
+
+</main>
+<footer class="site">
+  <div class="inner">
+    <p><strong>Scope of every certificate on this site:</strong> Certification here means empirical hardness against the fixed adversarial battery on the frozen audited instance. It is not a proof of impossibility, and it is not a reseeding or re-parameterization guarantee.</p>
+    <p>Proofbench is a solo private-pilot project, not a separate legal entity.
+       All contracting and publication decisions receive human review.</p>
+    <p>Contact: <a href="mailto:atwbusinessjames@gmail.com">atwbusinessjames@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

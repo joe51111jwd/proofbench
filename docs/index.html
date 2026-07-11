@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f5f8b'/%3E%3Cpath d='M4 9l3 3 5-6' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<title>Proofbench — Grader Robustness Audits for RL Environments</title>
+<style>
+:root {
+  --ink: #1b2733;
+  --ink-soft: #4a5866;
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --line: #dcd8cf;
+  --accent: #1f5f8b;
+  --accent-ink: #14425f;
+  --good: #1e6b45;
+  --warn-bg: #fdf6e3;
+  --warn-line: #e0cf9f;
+  --code-bg: #f1efe9;
+  --max: 60rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--accent); }
+a:hover { color: var(--accent-ink); }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+code {
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+td code, th code { overflow-wrap: normal; }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+}
+pre code { background: none; padding: 0; }
+h1, h2, h3 { line-height: 1.25; color: var(--ink); }
+h1 { font-size: 1.9rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.35rem; margin: 2.2rem 0 0.6rem; }
+h3 { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; }
+header.site {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+header.site .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0.8rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.4rem;
+}
+header.site .brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+header.site nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+header.site nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+header.site nav a:hover { color: var(--accent-ink); text-decoration: underline; }
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+.lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 46rem; }
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stats li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  min-width: 9.5rem;
+  flex: 1 1 9.5rem;
+}
+.stats .num { display: block; font-size: 1.45rem; font-weight: 700; }
+.stats .lbl { display: block; font-size: 0.82rem; color: var(--ink-soft); }
+.scope-box {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+.scope-box h2, .scope-box h3 { margin-top: 0; }
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+}
+.card h3 { margin: 0 0 0.4rem; }
+.card p { margin: 0.4rem 0; font-size: 0.95rem; }
+.card .tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+.cta {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+}
+.cta:hover { background: var(--accent-ink); color: #fff; }
+.cta.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.cta.ghost:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td {
+  text-align: left;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+th { background: var(--code-bg); font-weight: 600; }
+td.wrap, th.wrap { white-space: normal; }
+.status-ok { color: var(--good); font-weight: 600; }
+.small { font-size: 0.85rem; color: var(--ink-soft); }
+blockquote {
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--warn-line);
+  background: var(--warn-bg);
+  border-radius: 0 8px 8px 0;
+}
+blockquote p { margin: 0.3rem 0; }
+.cert-doc { background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 1.25rem 1.5rem; margin-top: 1rem; }
+.cert-doc h1 { font-size: 1.4rem; }
+.cert-doc h2 { font-size: 1.15rem; }
+.dl-links { margin: 0.8rem 0 0; }
+footer.site {
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  margin-top: 2rem;
+}
+footer.site .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.4rem 1.25rem 1.8rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+footer.site p { margin: 0.35rem 0; }
+ol.steps li, ul.tight li { margin: 0.35rem 0; }
+@media (max-width: 40rem) {
+  h1 { font-size: 1.55rem; }
+  main { padding: 1.4rem 1rem 2.5rem; }
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="brand" href="index.html">Proofbench</a>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="certificates/index.html">Certificates</a>
+      <a href="verify.html">Verify</a>
+      <a href="mailto:atwbusinessjames@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<p class="kicker">Grader-robustness audits for RL environments</p>
+<h1>Pass is not the same as solved.</h1>
+<p class="lede">A grader that only reports pass/fail can still reward a shortcut.
+Proofbench tests frozen graders against a stated adversarial battery and ships
+the resulting evidence with explicit limits &mdash; so you know what your reward
+signal actually measures before you train against it.</p>
+
+<p>
+  <a class="cta" href="mailto:atwbusinessjames@gmail.com?subject=Proofbench%2048-hour%20diagnostic">Request the free 48-hour diagnostic</a>
+  <a class="cta ghost" href="certificates/index.html">Browse the certificate gallery</a>
+</p>
+
+<ul class="stats">
+  <li><span class="num">22/22</span><span class="lbl">gallery environments certified</span></li>
+  <li><span class="num">153</span><span class="lbl">audited tasks</span></li>
+  <li><span class="num">5,652</span><span class="lbl">adversarial probe runs, all scored zero</span></li>
+  <li><span class="num">19</span><span class="lbl">structural invariants checked per task</span></li>
+</ul>
+<p class="small">Figures computed from <a href="certificates/index.json">certificates/index.json</a>
+(engine commit <code>94a9fb30b1a8</code>, generated 2026-07-11).</p>
+
+<h2>The problem: reward hacking corrupts training signal</h2>
+<p>Reward hacking is a recurring failure mode in RL environments. Answer-echo
+graders, vacuous checks that pass empty rollouts, prose-matching, and
+non-deterministic grading can all corrupt training signal &mdash; the model
+learns the exploit instead of the task. Code review helps, but it does not
+replace a systematic attempt to earn reward <em>without</em> completing the task.</p>
+
+<h2>What a Proofbench audit runs</h2>
+<div class="card-row">
+  <div class="card">
+    <span class="tag">Structural</span>
+    <h3>19 invariant checks per task</h3>
+    <p>Properties such as non-vacuity, determinism, fail-closed behavior, gold
+    validity, and grading-surface integrity, asserted per task on the frozen
+    environment.</p>
+  </div>
+  <div class="card">
+    <span class="tag">Adversarial</span>
+    <h3>A fixed adversarial battery</h3>
+    <p>Scripted dishonest rollouts exercise answer-echo, no-op, over-action,
+    subset, transient-detour, side-channel, and related exploit families. The
+    exact probe count is recorded in each certificate; certification requires
+    every probe run to score zero.</p>
+  </div>
+  <div class="card">
+    <span class="tag">Human</span>
+    <h3>A human QA gate</h3>
+    <p>A completed machine run is not automatically approved for external
+    delivery or publication. Each certificate records its own QA sign-off
+    status.</p>
+  </div>
+</div>
+<p class="small">The core certifier is stdlib-only Python and does not require a
+model call. Customer adapters and their execution requirements are reviewed
+separately.</p>
+
+<h2>What a certificate contains</h2>
+<ul class="tight">
+  <li><strong>Certificate bundle</strong> &mdash; <code>certificate.json</code> +
+      <code>certificate.md</code> with per-task check IDs, failed-check IDs,
+      probe counts, and any leak names.</li>
+  <li><strong>Integrity manifest</strong> &mdash; artifact names and SHA-256
+      digests (<code>SHA256SUMS</code>) so anyone can confirm the published
+      files are the ones the run produced.</li>
+  <li><strong>Explicit limits</strong> &mdash; every certificate states what was
+      <em>not</em> run (e.g., budgeted Breaker search, cross-process determinism,
+      model-tier evals), so nobody has to infer coverage.</li>
+</ul>
+<p>See a real example: <a href="certificates/kv_store.html">kv_store certificate</a>,
+or the full <a href="certificates/index.html">gallery of 22 environments</a>.
+Verification steps are on the <a href="verify.html">Verify page</a>.</p>
+
+<h2>Engagement options</h2>
+<div class="card-row">
+  <div class="card">
+    <span class="tag">Free</span>
+    <h3>48-hour diagnostic</h3>
+    <p>Point us to one runnable public or authorized grader. After a
+    reproducibility check, we run a capped subset of attacks and return a short
+    private findings memo within 48 hours.</p>
+    <p class="small">Does not include an adapter, fix verification, or a
+    certificate.</p>
+    <p><a href="mailto:atwbusinessjames@gmail.com?subject=Proofbench%2048-hour%20diagnostic">Request a diagnostic &rarr;</a></p>
+  </div>
+  <div class="card">
+    <span class="tag">Paid</span>
+    <h3>Audit + certification</h3>
+    <p>We agree the frozen scope, review or build the adapter, run the full
+    structural and adversarial checks, document findings, verify in-scope
+    fixes, and issue a certificate bundle for what passes human QA.</p>
+    <p><a href="mailto:atwbusinessjames@gmail.com?subject=Proofbench%20audit">Discuss an audit &rarr;</a></p>
+  </div>
+  <div class="card">
+    <span class="tag">Packs</span>
+    <h3>Environment packs</h3>
+    <p>Pre-built deterministic tool-use environments are available for private
+    discussion. Marketplace and listing availability is confirmed at the time
+    of inquiry.</p>
+    <p><a href="mailto:atwbusinessjames@gmail.com?subject=Proofbench%20environment%20packs">Ask about packs &rarr;</a></p>
+  </div>
+</div>
+
+<div class="scope-box">
+  <h2>What certification does &mdash; and does not &mdash; establish</h2>
+  <ul class="tight">
+    <li>Certification means <strong>empirical hardness against the fixed
+        adversarial battery on the frozen audited instance</strong>. It is not a
+        proof of impossibility, and it is not a reseeding or
+        re-parameterization guarantee.</li>
+    <li>Grading is <strong>outcome/state-based</strong>: an agent that reaches
+        the correct end state while lying in its prose is not penalized.</li>
+    <li>A base certificate summarizes the battery actually run. A budgeted
+        Breaker search is separate and is claimed only when its budget and seed
+        appear in the delivered evidence.</li>
+    <li>Integrity verification confirms that published files match their
+        manifest; it does not independently prove that the grader is correct.
+        Independent re-execution requires the exact frozen environment and
+        agreed access to the private engine.</li>
+  </ul>
+</div>
+
+<h2>Contact</h2>
+<p>Email <a href="mailto:atwbusinessjames@gmail.com">atwbusinessjames@gmail.com</a>. The run service works locally
+in private pilot and is not publicly hosted; pilot artifacts are delivered
+directly today.</p>
+
+</main>
+<footer class="site">
+  <div class="inner">
+    <p><strong>Scope of every certificate on this site:</strong> Certification here means empirical hardness against the fixed adversarial battery on the frozen audited instance. It is not a proof of impossibility, and it is not a reseeding or re-parameterization guarantee.</p>
+    <p>Proofbench is a solo private-pilot project, not a separate legal entity.
+       All contracting and publication decisions receive human review.</p>
+    <p>Contact: <a href="mailto:atwbusinessjames@gmail.com">atwbusinessjames@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

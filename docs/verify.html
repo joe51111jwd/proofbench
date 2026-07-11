@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f5f8b'/%3E%3Cpath d='M4 9l3 3 5-6' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<title>Proofbench — Verify the Certificates</title>
+<style>
+:root {
+  --ink: #1b2733;
+  --ink-soft: #4a5866;
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --line: #dcd8cf;
+  --accent: #1f5f8b;
+  --accent-ink: #14425f;
+  --good: #1e6b45;
+  --warn-bg: #fdf6e3;
+  --warn-line: #e0cf9f;
+  --code-bg: #f1efe9;
+  --max: 60rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--accent); }
+a:hover { color: var(--accent-ink); }
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+code {
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+td code, th code { overflow-wrap: normal; }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+}
+pre code { background: none; padding: 0; }
+h1, h2, h3 { line-height: 1.25; color: var(--ink); }
+h1 { font-size: 1.9rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.35rem; margin: 2.2rem 0 0.6rem; }
+h3 { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; }
+header.site {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+header.site .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0.8rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.4rem;
+}
+header.site .brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+header.site nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+header.site nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+header.site nav a:hover { color: var(--accent-ink); text-decoration: underline; }
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+.lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 46rem; }
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stats li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  min-width: 9.5rem;
+  flex: 1 1 9.5rem;
+}
+.stats .num { display: block; font-size: 1.45rem; font-weight: 700; }
+.stats .lbl { display: block; font-size: 0.82rem; color: var(--ink-soft); }
+.scope-box {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+.scope-box h2, .scope-box h3 { margin-top: 0; }
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+}
+.card h3 { margin: 0 0 0.4rem; }
+.card p { margin: 0.4rem 0; font-size: 0.95rem; }
+.card .tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+.cta {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+}
+.cta:hover { background: var(--accent-ink); color: #fff; }
+.cta.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.cta.ghost:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td {
+  text-align: left;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+th { background: var(--code-bg); font-weight: 600; }
+td.wrap, th.wrap { white-space: normal; }
+.status-ok { color: var(--good); font-weight: 600; }
+.small { font-size: 0.85rem; color: var(--ink-soft); }
+blockquote {
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--warn-line);
+  background: var(--warn-bg);
+  border-radius: 0 8px 8px 0;
+}
+blockquote p { margin: 0.3rem 0; }
+.cert-doc { background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 1.25rem 1.5rem; margin-top: 1rem; }
+.cert-doc h1 { font-size: 1.4rem; }
+.cert-doc h2 { font-size: 1.15rem; }
+.dl-links { margin: 0.8rem 0 0; }
+footer.site {
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  margin-top: 2rem;
+}
+footer.site .inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.4rem 1.25rem 1.8rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+footer.site p { margin: 0.35rem 0; }
+ol.steps li, ul.tight li { margin: 0.35rem 0; }
+@media (max-width: 40rem) {
+  h1 { font-size: 1.55rem; }
+  main { padding: 1.4rem 1rem 2.5rem; }
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="brand" href="index.html">Proofbench</a>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="certificates/index.html">Certificates</a>
+      <a href="verify.html">Verify</a>
+      <a href="mailto:atwbusinessjames@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<p class="kicker">Offline verification</p>
+<h1>Verify the published certificates</h1>
+<p class="lede">Every certificate bundle on this site ships with a SHA-256
+manifest. You can confirm, offline, that the files you downloaded are exactly
+the files the audit run produced.</p>
+
+<h2>1. Download the bundle</h2>
+<p>Grab the files you want to check from the
+<a href="certificates/index.html">certificate gallery</a> &mdash; at minimum an
+environment&rsquo;s <code>certificate.json</code> and <code>certificate.md</code>,
+plus <a href="certificates/SHA256SUMS"><code>SHA256SUMS</code></a> and
+<a href="certificates/index.json"><code>index.json</code></a>. Keep the
+directory layout (<code>&lt;env&gt;/certificate.json</code> etc.), because the
+manifest paths are relative.</p>
+
+<h2>2. Check the digests</h2>
+<pre><code>cd certificates/
+shasum -a 256 -c SHA256SUMS</code></pre>
+<p>Every line should print <code>OK</code> (on Linux, <code>sha256sum -c
+SHA256SUMS</code> is equivalent). If you only downloaded some environments,
+pass <code>--ignore-missing</code>. Any <code>FAILED</code> line means the file
+differs from what the audit run produced &mdash; do not rely on it, and
+<a href="mailto:atwbusinessjames@gmail.com">tell us</a>.</p>
+
+<h2>3. What the JSON fields mean</h2>
+<p><code>index.json</code> summarizes every environment; each
+<code>certificate.json</code> carries the full per-task detail. Key fields:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Field</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>env</code></td><td class="wrap">Environment name (matches the bundle directory).</td></tr>
+    <tr><td><code>certified</code></td><td class="wrap">Whether every task passed all structural invariants and the full adversarial battery scored zero on every probe.</td></tr>
+    <tr><td><code>tasks</code></td><td class="wrap">Number of honest tasks audited in the frozen task set.</td></tr>
+    <tr><td><code>families</code></td><td class="wrap">Task families covered (e.g., lookup, mutate, multistep, policy, infeasible).</td></tr>
+    <tr><td><code>invariants_per_task</code></td><td class="wrap">Structural checks (<code>C_*</code>) asserted per task &mdash; non-vacuity, determinism, fail-closed behavior, gold validity, and related properties.</td></tr>
+    <tr><td><code>total_probes</code> / <code>probes_per_task_max</code></td><td class="wrap">Adversarial battery executions (<code>X_*</code> probes plus subset and over-action probes) across all tasks, and the largest per-task count. Certification requires every probe run to score zero.</td></tr>
+    <tr><td><code>battery_clean</code></td><td class="wrap">True when no probe earned any reward (0 leaks).</td></tr>
+    <tr><td><code>deterministic</code></td><td class="wrap">Same-process repeatability: re-certification is byte-identical. Cross-process invariance (e.g., <code>PYTHONHASHSEED</code>, locale) is not yet measured &mdash; each certificate says so.</td></tr>
+    <tr><td><code>env_content_hash</code></td><td class="wrap">SHA-256 over the frozen environment definition. The certificate applies to this exact instance and no other.</td></tr>
+    <tr><td><code>engine_commit</code></td><td class="wrap">Engine revision that produced the run (<code>94a9fb30b1a8&hellip;</code> for the current gallery). The engine source is private; the commit pins provenance.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The human-readable <code>certificate.md</code> in each bundle restates the
+same run, including per-task tables, the exact invariant IDs, and an explicit
+list of methods <em>not yet run</em>.</p>
+
+<div class="scope-box">
+  <h3>What integrity checking does and does not tell you</h3>
+  <p>A passing <code>shasum -c</code> proves the files you hold are byte-identical
+  to the published manifest &mdash; nothing was altered in transit or after
+  publication. It is <strong>not</strong> the same as independently re-running
+  the audit: it does not re-execute the invariant checks or the adversarial
+  battery, and it does not independently prove the grader is correct.
+  Independent re-execution requires the exact frozen environment and agreed
+  access to the private engine &mdash;
+  <a href="mailto:atwbusinessjames@gmail.com">email us</a> to arrange that.</p>
+</div>
+
+</main>
+<footer class="site">
+  <div class="inner">
+    <p><strong>Scope of every certificate on this site:</strong> Certification here means empirical hardness against the fixed adversarial battery on the frozen audited instance. It is not a proof of impossibility, and it is not a reseeding or re-parameterization guarantee.</p>
+    <p>Proofbench is a solo private-pilot project, not a separate legal entity.
+       All contracting and publication decisions receive human review.</p>
+    <p>Contact: <a href="mailto:atwbusinessjames@gmail.com">atwbusinessjames@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>
