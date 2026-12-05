@@ -1,3 +1,26 @@
 tools/
 __pycache__/
 .DS_Store
+
+# agent-framework baseline
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/
+.venv/
+venv/
+vendor/
+dist/
+build/
+out/
+coverage/
+.next/
+.cache/
+*.log
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+*.swp
